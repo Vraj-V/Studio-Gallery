@@ -53,7 +53,7 @@ const App = () => {
   return (
     <div className='bg-black overflow-auto h-screen p-5  text-white w-full lg:overflow-hidden'>
       <div className='flex justify-between px-10'>
-      <h1 className='text-center text-4xl font-bold'>Random Gallery</h1>
+      <h1 className='text-center text-4xl font-bold'>Studio Gallery</h1>
         <input type="text" placeholder='search' className='border active:border-amber-400 p-3' value={search}  onChange={handleSearch} />
         
         </div>
