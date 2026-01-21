@@ -10,6 +10,8 @@ const App = () => {
   const [index, setIndex] = useState(2);
   const [loading, setLoading] = useState(false);
 
+  const [search,setSearch] = useState("");
+  // Fetching API with axios
   const getData= async()=>{
     console.log("data aaya raha hai");
       setLoading(true);
@@ -25,21 +27,36 @@ const App = () => {
     }
   }
 
+  // Rendering and calling getData() fnc with useEffect , whenever the index change the func() will call again, and update the index
   useEffect(function(){
     getData()
   },[index])
   
+    const handleSearch = (e)=>{
+    setSearch(e.target.value);
+  }
+
+  const filterSearch = Userdata.filter((e)=>{
+    return e.author.toLowerCase().includes(search.toLowerCase())
+  })
   let printUSerData = 'Loading. . . . ';
-  if(Userdata.length > 0){
-    printUSerData = Userdata.map(function(e,idx){
+  if(filterSearch.length > 0){
+    printUSerData = filterSearch.map(function(e,idx){
       return <div key={idx}>
         <Card e={e} idx={idx}/>
                   </div>
     })
   }
+
+
+
   return (
     <div className='bg-black overflow-auto h-screen p-5  text-white w-full lg:overflow-hidden'>
+      <div className='flex justify-between px-10'>
       <h1 className='text-center text-4xl font-bold'>Random Gallery</h1>
+        <input type="text" placeholder='search' className='border active:border-amber-400 p-3' value={search}  onChange={handleSearch} />
+        
+        </div>
   <div className='flex flex-wrap gap-4 lg:w-400 md:w-300  sm:w-250 p-10 lg:px-10 sm:px-5 '>
         {printUSerData}
   </div>
